@@ -1,5 +1,12 @@
 use bevy::prelude::*;
 
+fn main() {
+    App::new()
+        .add_plugins(DefaultPlugins)
+        .add_plugins(HelloPlugin)
+        .run();
+}
+
 // -- Resources --
 
 #[derive(Resource)]
@@ -67,11 +74,4 @@ impl Plugin for HelloPlugin {
         // use `.chain()` to run systems sequentially, in the order they are added
         app.add_systems(Update, (update_people, greet_people).chain());
     }
-}
-
-fn main() {
-    App::new()
-        .add_plugins(DefaultPlugins)
-        .add_plugins(HelloPlugin)
-        .run();
 }
